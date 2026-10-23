@@ -5,29 +5,42 @@ description: >-
   How to cite the ISAC UAV Dataset and a list of publications that use it.
 ---
 
-# Citation
+## Citation
 
 > [!NOTE]
 > Please make sure to give proper references when you use the dataset in your own work.
 
-
-The provided dataset, consisting of the measurement files and metadata, and all of the contents of the Github repository are licensed under the [**CC BY-NC-ND 4.0**](https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode).
+The provided dataset, consisting of the measurement files and metadata, is licensed under the [**CC BY-NC-ND 4.0**](https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode).
+All other contents of the GitHub repository are licensed under the same terms.
 
 To use this dataset and/or scripts or any modified part of them, cite:
 ```tex
-@INPROCEEDINGS{10133118,
-  author={Beuster, Julia and Andrich, Carsten and Döbereiner, Michael and Schieler, Steffen and Engelhardt, Maximilian and Schneider, Christian and Thomä, Reiner},
-  booktitle={2023 17th European Conference on Antennas and Propagation (EuCAP)}, 
-  title={Measurement Testbed for Radar and Emitter Localization of UAV at 3.75 GHz}, 
-  year={2023},
-  pages={1-5},
-  doi={10.23919/EuCAP57121.2023.10133118}
+@inproceedings{10133118,
+  author    = {Beuster, Julia and Andrich, Carsten and Döbereiner, Michael and Schieler, Steffen and Engelhardt, Maximilian and Schneider, Christian and Thomä, Reiner},
+  booktitle = {2023 17th European Conference on Antennas and Propagation (EuCAP)},
+  title     = {Measurement Testbed for Radar and Emitter Localization of UAV at 3.75 GHz},
+  year      = {2023},
+  pages     = {1--5},
+  doi       = {10.23919/EuCAP57121.2023.10133118}
 }
 ```
 
-# References
+## References
 
-Here is a collection of references that use this dataset.
+### Measurement-Based Evaluation of CNN-Based Detection and Estimation for ISAC Systems
+
+[https://steffenschieler.xyz/en-gb/publications/2025/schieler_semper_2025/](https://steffenschieler.xyz/en-gb/publications/2025/schieler_semper_2025/)
+
+```tex
+@inproceedings{11031730,
+  author    = {Schieler, Steffen and Semper, Sebastian and Schneider, Christian and Thomä, Reiner},
+  booktitle = {2025 IEEE International Radar Conference (RADAR)},
+  title     = {Measurement-Based Evaluation of CNN-Based Detection and Estimation for ISAC Systems},
+  year      = {2025},
+  pages     = {1--6},
+  doi       = {10.1109/RADAR52380.2025.11031730}
+}
+```
 
 > [!NOTE]
 > Want to add your own work? Please [let us know](mailto:steffen.schieler@tu-ilmenau.de) and we will add you right away!
