@@ -145,6 +145,66 @@ table thead th {
   color: #dfe6ee;
 }
 
+/* Mermaid diagrams: center them and keep them responsive at full width. */
+pre.mermaid {
+  display: flex;
+  justify-content: center;
+}
+
+pre.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Data Format page: the two flight-height scenario tables sit side by side
+   as equal columns. Wraps to a single column on narrow viewports. */
+.scenario-tables-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2rem;
+  margin: 1rem 0;
+}
+
+.scenario-tables-layout__item {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.scenario-tables-layout__item h3 {
+  text-align: center;
+}
+
+/* Scenario filter input: a visible label plus an explicit border, since the
+   bare <input> otherwise blends into the page background. */
+.scenario-filter-label {
+  display: block;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.scenario-filter-input {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--hx-color-gray-300);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+}
+
+.dark .scenario-filter-input {
+  border-color: var(--hx-color-gray-700);
+}
+
+.scenario-filter-input:focus {
+  outline: 2px solid var(--brand-teal);
+  outline-offset: 1px;
+}
+
 /* Measurement page: antenna photo sits beside its parameter table instead of
    stacking. The table is pinned to its own minimal content width (flex: 0 0
    auto, tight padding, nowrap cells) so the photo can claim all remaining

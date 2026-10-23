@@ -31,7 +31,7 @@ A really brief explanation is sufficient :)
 
 As Git is not suitable (at least not without extensions) for storing such large datasets, the dataset is stored on a separate server at TU Ilmenau [1].
 The repository provides a script, `downloader.py`, that requests each scenario you select from that server and takes care of the download, decryption, unpacking, and verification of files.
-File integrity is tracked via SHA checksums in `scenarios.shasums`; its git history also lets you see when a dataset file has changed.
+File integrity is tracked via SHA checksums in `scenarios.checksum`; its git history also lets you see when a dataset file has changed.
 
 ### 1. Clone the repository and install requirements
 
