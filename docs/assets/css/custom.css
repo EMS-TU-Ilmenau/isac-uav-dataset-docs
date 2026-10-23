@@ -38,6 +38,19 @@ table thead th {
   background-color: color-mix(in srgb, var(--brand-teal) 16%, transparent);
 }
 
+/* All content tables: natural (content-based) width with a 50% floor,
+   always centered, instead of Hextra's default of stretching to 100% of
+   the content column. Excludes code-block line-number tables, which need
+   their own layout. The Measurement page's narrow hw-layout table (next to
+   the antenna photo) overrides this further down on purpose. */
+.content table:not(.lntable) {
+  display: table;
+  width: auto;
+  min-width: 50%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 /* Homepage hero.
    Plain CSS on purpose: Hextra ships a precompiled Tailwind bundle built only
    from the theme's own templates, so any ad-hoc "hx:*" utility class written
@@ -174,12 +187,6 @@ table thead th {
   padding: 0.3rem 0.6rem;
   font-size: 0.85em;
   white-space: nowrap;
-}
-
-/* Measurement page: the Reference Frame and Antenna Positions tables stretch
-   to the full content width, instead of shrinking to their own content. */
-.measurement-full-table table {
-  width: 100%;
 }
 
 /* "At a glance" stat grid. */

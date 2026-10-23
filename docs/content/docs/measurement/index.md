@@ -52,21 +52,15 @@ All positions in this dataset — the Rx antennas and the UAV target — are mea
 Down is positive toward the Earth's center, so a negative value means the point lies above the base station.
 The SAPOS base station is located at:
 
-<div class="measurement-full-table">
-
 | Latitude [deg] | Longitude [deg] | Height [m] |
 | --------------- | ---------------- | ---------- |
 | 50.6810242      | 10.9349631       | 550.20     |
-
-</div>
 
 ## Antenna Positions
 
 Below are the antenna positions for the measurement campaign, relative to the SAPOS base station described above.
 The position of each Rx antenna was measured with the RTK receiver over a period of at least 1 minute, recording ~ 600 positions.
 To obtain the positions below, the first and last 100 values were discarded and the remaining values were averaged.
-
-<div class="measurement-full-table">
 
 |                     | VGH0      | VGH1      | VGH2      |
 | ------------------- | --------- | --------- | --------- |
@@ -76,8 +70,6 @@ To obtain the positions below, the first and last 100 values were discarded and 
 | rel. Pos. East [m]  | -119.18   | -130.62   | -164.82   |
 | rel. Pos. North [m] | 1238.43   | 1245.66   | 1267.49   |
 | rel. Pos. Down [m]  | -52.76    | -52.76    | -52.92    |
-
-</div>
 
 ## Groundtruth
 
