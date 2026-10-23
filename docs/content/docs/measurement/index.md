@@ -16,7 +16,9 @@ Flight area for the measurement in Ilmenau, Germany.
 ## Hardware and Signal Parameters
 
 The following signal parameters were used in the Software-Defined-Radios (SDRs); subcarrier counts are given as used/total.
+
 During the measurement, a single transmitter would send a continuous, OFDM-like signal, that is captured by the three receivers VGH0, VGH1, and VGH2.
+
 All antennas were placed on the roof of the Fraunhofer IIS building in Ilmenau, with the UAV flying in its vicinity.
 
 > [!NOTE]
@@ -59,7 +61,9 @@ The SAPOS base station is located at:
 ## Antenna Positions
 
 Below are the antenna positions for the measurement campaign, relative to the SAPOS base station described above.
+
 The position of each Rx antenna was measured with the RTK receiver over a period of at least 1 minute, recording ~ 600 positions.
+
 To obtain the positions below, the first and last 100 values were discarded and the remaining values were averaged.
 
 |                     | VGH0      | VGH1      | VGH2      |

@@ -31,6 +31,7 @@ To avoid violation of spectral mask requirements for the used frequency band, we
 Instead, the subcarriers at the edges of the band were used as a guardband (in addition to bandpass filters at the transmitter).
 This results in a usable bandwidth of 80 MHz.
 The first step in the preprocessing is hence to remove the unused subcarriers, which already reduces the data size by 20%.
+
 In addition, we performed a synchronization error correction based on the errors logged by the [FS740](https://www.thinksrs.com/products/fs740.html) oscillators.
 
 ## B2B Calibration and Channel Deconvolution

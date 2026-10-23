@@ -14,9 +14,10 @@ You can learn more about us at our [official website](https://www.tu-ilmenau.de/
 
 # Questions, Comments, Suggestions?
 We are always open to discuss issues, comments, and questions regarding the dataset.
+
 If you found an issue with the code or provided examples, please just open an issue on the [GitHub repository](https://github.com/EMS-TU-Ilmenau/isac-uav-dataset).
-Otherwise, feel free to [contact us via email](mailto:steffen.schieler@tu-ilmenau.de).
-We are looking forward to hearing from you!
+
+Otherwise, feel free to [contact us via email](mailto:steffen.schieler@tu-ilmenau.de). We are looking forward to hearing from you!
 
 # Credits
 
