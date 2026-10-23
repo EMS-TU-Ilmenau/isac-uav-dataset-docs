@@ -42,5 +42,17 @@ To use this dataset and/or scripts or any modified part of them, cite:
 }
 ```
 
+### Sounding-Based Evaluation of Multi-Sensor ISAC Networks for Drone Applications: Measurement and Simulation Perspectives
+
+```tex
+@inproceedings{10646293,
+  author    = {Beuster, Julia and Smeenk, Carsten Jan and Myint, Saw James and Faramarzahanagri, Reza and Andrich, Carsten and Giehl, Sebastian and Schneider, Christian and Thomä, Reiner S.},
+  booktitle = {2024 IEEE 4th International Symposium on Joint Communications & Sensing (JC&S)},
+  title     = {Sounding-Based Evaluation of Multi-Sensor ISAC Networks for Drone Applications: Measurement and Simulation Perspectives},
+  year      = {2024},
+  doi       = {10.1109/JCS61227.2024.10646293}
+}
+```
+
 > [!NOTE]
 > Want to add your own work? Please [let us know](mailto:steffen.schieler@tu-ilmenau.de) and we will add you right away!
