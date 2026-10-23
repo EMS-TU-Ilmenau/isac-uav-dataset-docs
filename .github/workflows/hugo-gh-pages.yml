@@ -49,8 +49,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: docs/package-lock.json
+          # No npm cache here: docs/package-lock.json is generated later by
+          # `hugo mod npm pack` + `npm install`, so it never exists yet when
+          # this step runs on a fresh checkout.
 
       - name: Install Hugo (extended)
         run: |
