@@ -83,4 +83,10 @@ To evaluate the localization results, the groundtruth position, velocity, and ac
 
 **References**
 
-[1] - Measurement Testbed for Radar and Emitter Localization of UAV at 3.75 GHz, Julia Beuster, Carsten Andrich, Michael Döbereiner, Steffen Schieler, Maximilian Engelhardt, Christian Schneider, and Reiner Thomä, 17th European Conference on Antennas and Propagation (EuCAP), 2023, DOI: 10.23919/EuCAP57121.2023.10133118
+<div class="wrap-code-block">
+
+```
+[1] Measurement Testbed for Radar and Emitter Localization of UAV at 3.75 GHz, Julia Beuster, Carsten Andrich, Michael Döbereiner, Steffen Schieler, Maximilian Engelhardt, Christian Schneider, and Reiner Thomä, 17th European Conference on Antennas and Propagation (EuCAP), 2023, DOI: 10.23919/EuCAP57121.2023.10133118
+```
+
+</div>

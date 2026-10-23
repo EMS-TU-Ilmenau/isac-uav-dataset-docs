@@ -156,6 +156,16 @@ pre.mermaid svg {
   height: auto;
 }
 
+/* Opt-in: wrap long lines in a code block instead of horizontal-scrolling.
+   Scoped to .wrap-code-block so normal code snippets (Python, bash, etc.)
+   keep their usual scroll behavior. */
+.wrap-code-block pre,
+.wrap-code-block code {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: visible;
+}
+
 /* Data Format page: the two flight-height scenario tables sit side by side
    as equal columns. Wraps to a single column on narrow viewports. */
 .scenario-tables-layout {
