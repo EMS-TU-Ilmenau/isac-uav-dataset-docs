@@ -1,0 +1,172 @@
+/* Corporate identity colors, layered on top of Hextra's defaults.
+   Hextra derives its whole primary-color ramp (50-900) from hue/saturation/
+   lightness, so overriding these three values is enough to re-theme every
+   primary-colored element safely (links, buttons, active sidebar item, etc.)
+   without touching callouts/alerts, which use their own fixed color classes. */
+
+:root {
+  --primary-hue: 207deg;
+  --primary-saturation: 69%;
+  --primary-lightness: 23%;
+
+  --brand-orange: #f57c00;
+  --brand-teal: #159a9c;
+  --brand-blue: #123f63;
+  --brand-text-dark: #17324d;
+  --brand-text-muted: #6b7280;
+  --brand-box-bg: #f4f8fa;
+}
+
+/* Lighten the primary color in dark mode so links/buttons stay legible
+   against a near-black background (same hue, higher lightness). */
+.dark {
+  --primary-hue: 207deg;
+  --primary-saturation: 55%;
+  --primary-lightness: 62%;
+}
+
+/* Tasteful, low-risk brand touches that don't ride through the primary ramp. */
+.hextra-alert {
+  overflow-wrap: anywhere;
+}
+
+table thead th {
+  background-color: color-mix(in srgb, var(--brand-teal) 10%, transparent);
+}
+
+.dark table thead th {
+  background-color: color-mix(in srgb, var(--brand-teal) 16%, transparent);
+}
+
+/* Homepage hero.
+   Plain CSS on purpose: Hextra ships a precompiled Tailwind bundle built only
+   from the theme's own templates, so any ad-hoc "hx:*" utility class written
+   in our own content has no matching rule and renders completely unstyled
+   (this is what blew the logo up to fill its container). Hand-written,
+   unprefixed classes here are guaranteed to apply regardless. */
+
+.home-hero {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+  padding: 3rem 1rem 3.5rem;
+}
+
+.home-hero__logo {
+  height: 4.5rem;
+  width: 4.5rem;
+  display: block;
+}
+
+.home-hero__title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--brand-blue);
+}
+
+.dark .home-hero__title {
+  color: #e8eef5;
+}
+
+.home-hero__subtitle {
+  margin: 0;
+  max-width: 42rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--brand-text-muted);
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.home-btn {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.home-btn--primary {
+  background-color: var(--brand-orange);
+  color: #fff;
+}
+
+.home-btn--primary:hover {
+  opacity: 0.9;
+}
+
+.home-btn--outline {
+  background-color: transparent;
+  color: var(--brand-teal);
+  border: 1.5px solid var(--brand-teal);
+}
+
+.home-btn--outline:hover {
+  background-color: color-mix(in srgb, var(--brand-teal) 10%, transparent);
+}
+
+/* Centered intro copy below the hero image. */
+.home-intro {
+  max-width: 42rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.home-intro p {
+  color: var(--brand-text-dark);
+}
+
+.dark .home-intro p {
+  color: #dfe6ee;
+}
+
+/* "At a glance" stat grid. */
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  max-width: 56rem;
+  margin: 2.5rem auto 1rem;
+}
+
+.home-stats__item {
+  background-color: var(--brand-box-bg);
+  border-radius: 0.75rem;
+  padding: 1.1rem 1.25rem;
+  text-align: center;
+}
+
+.dark .home-stats__item {
+  background-color: color-mix(in srgb, var(--brand-teal) 10%, transparent);
+}
+
+.home-stats__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand-teal);
+  margin-bottom: 0.35rem;
+}
+
+.home-stats__value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--brand-text-dark);
+}
+
+.dark .home-stats__value {
+  color: #e8eef5;
+}

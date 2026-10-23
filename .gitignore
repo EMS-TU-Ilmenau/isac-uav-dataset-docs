@@ -3,4 +3,11 @@
 *.tar.bz2.encrypted
 *.h5
 .vscode
-**/_site
+
+# Hugo
+docs/public/
+docs/resources/
+docs/node_modules/
+docs/packages/
+docs/.hugo_build.lock
+docs/package.hugo.json

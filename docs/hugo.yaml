@@ -1,0 +1,66 @@
+baseURL: "https://ems-tu-ilmenau.github.io/isac-uav-dataset-docs"
+title: ISAC UAV Dataset
+enableRobotsTXT: true
+enableGitInfo: true
+
+module:
+  hugoVersion:
+    extended: true
+    min: 0.146.0
+  imports:
+    - path: github.com/imfing/hextra
+
+markup:
+  goldmark:
+    parser:
+      attribute:
+        block: true
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block: [['\[', '\]'], ['$$', '$$']]
+          inline: [['\(', '\)']]
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+
+menu:
+  main:
+    - name: Documentation
+      pageRef: /docs
+      weight: 1
+    - name: Search
+      weight: 2
+      params:
+        type: search
+    - name: GitHub
+      weight: 3
+      url: "https://github.com/EMS-TU-Ilmenau/isac-uav-dataset"
+      params:
+        icon: github
+    - name: Theme Toggle
+      weight: 4
+      params:
+        type: theme-toggle
+
+params:
+  description: >-
+    A multi-static RADAR-localization dataset for a UAV in an urban environment,
+    recorded by TU Ilmenau and Fraunhofer IIS for ISAC research.
+  images:
+    - og-image.png
+  math:
+    engine: katex
+  editURL:
+    enable: true
+    base: "https://github.com/EMS-TU-Ilmenau/isac-uav-dataset-docs/edit/main/docs/content"
+  navbar:
+    logo:
+      path: images/logo.svg
+      width: 28
+      height: 28
+  footer:
+    displayCopyright: true
+    displayPoweredBy: false
