@@ -132,6 +132,56 @@ table thead th {
   color: #dfe6ee;
 }
 
+/* Measurement page: antenna photo sits beside its parameter table instead of
+   stacking. The table is pinned to its own minimal content width (flex: 0 0
+   auto, tight padding, nowrap cells) so the photo can claim all remaining
+   space and grow as large as the layout allows. Wraps to a single column on
+   narrow viewports via flex-wrap. */
+.measurement-hw-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin: 1rem 0;
+}
+
+.measurement-hw-layout__figure {
+  flex: 1 1 320px;
+  max-width: 900px;
+}
+
+.measurement-hw-layout__figure figure {
+  margin: 0;
+}
+
+.measurement-hw-layout__figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.measurement-hw-layout__table {
+  flex: 0 0 auto;
+}
+
+.measurement-hw-layout__table table {
+  margin: 0;
+  width: auto;
+}
+
+.measurement-hw-layout__table th,
+.measurement-hw-layout__table td {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+/* Measurement page: the Reference Frame and Antenna Positions tables stretch
+   to the full content width, instead of shrinking to their own content. */
+.measurement-full-table table {
+  width: 100%;
+}
+
 /* "At a glance" stat grid. */
 .home-stats {
   display: grid;

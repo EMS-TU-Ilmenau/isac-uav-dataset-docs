@@ -5,68 +5,61 @@ description: >-
   How the ISAC UAV Dataset is organized and how to download it.
 ---
 
-Hello and welcome to the ISAC UAV Dataset from Technische Universität Ilmenau.
-This page will help you get started with the dataset and provide you with some useful information.
+Welcome to the ISAC UAV Dataset from Technische Universität Ilmenau.
+This page covers what you'll be downloading, how to request access, and how to run the download script.
 
-Before downloading the dataset, we want to familiarize you with the structure of the dataset and the provided files.
+## What you'll get
 
-> [!IMPORTANT]
-> Please read this section carefully to avoid wasting your costly time in premature self-exploratory efforts.
+The dataset contains 60 scenarios across 360 files, totaling about 200 GB.
+Each scenario is recorded at three receivers (Rx) and consists of two file types:
+- A **channel file** (`_channel.h5`), containing the sampled channel transfer functions \(H(f,t)\).
+- A **target file** (`_target.h5`), containing the UAV groundtruth position.
 
-## Dataset organization
+This adds up to 6 files per scenario: one channel file per Rx (3 total), plus 3 identical copies of the target file (one per Rx) — the redundant copies let you work with a single Rx without needing the other files.
 
-The dataset is organized in `scenarios`.
-Each scenario contains a series of complex-baseband, time-variant channel transfer functions $$H(f,t)$$ recorded at three receivers (Rx).
-Files that contain sampled transfer-functions use the `_channel.h5` suffix.
+See [Data Format]({{< relref "data-format" >}}) for the full naming convention and file structure.
 
-In addition to the channel transfer functions, the groundtruth position of the UAV is provided in an additional file.
-Files that contain sampled transfer-functions use the `_target.h5` suffix.
-Hence, each scenario consists of six files:
-- 1 file for each Rx (3 in total)
-- 3 identical target files (1 for each Rx)
-
-> [!NOTE]
-> The redundant copies of the target files are provided in case only a single Rx is studied.
+## Requesting access
 
 > [!IMPORTANT]
 > For security purposes, the dataset is currently encrypted.
 
-To obtain the password required for the encryption, please [drop us a short email](mailto:steffen.schieler@tu-ilmenau.de) and state where you are from and how you want to make use of the dataset.
+To obtain the password required for decryption, please [drop us a short email](mailto:steffen.schieler@tu-ilmenau.de) and state where you are from and how you want to make use of the dataset.
 A really brief explanation is sufficient :)
 
-## Preparations
+## Download the data
 
-In its current state, the dataset contains 60 different scenarios in 360 files.
-The total required disk space is about 200 GB.
-As Git is not suitable (at least not without extensions) to store such large datasets, the dataset is stored on a different server at TU Ilmenau [1].
-The repository provides a script `downloader.py` to download the dataset from the server.
+As Git is not suitable (at least not without extensions) for storing such large datasets, the dataset is stored on a separate server at TU Ilmenau [1].
+The repository provides a script, `downloader.py`, that requests each scenario you select from that server and takes care of the download, decryption, unpacking, and verification of files.
+File integrity is tracked via SHA checksums in `scenarios.shasums`; its git history also lets you see when a dataset file has changed.
 
-{{< figure src="repository_structure.png" alt="Repository structure after cloning" caption="Repository structure after cloning." >}}
+### 1. Clone the repository and install requirements
 
-We tried to keep the requirements minimal, but in case you experience any issues please check the `requirements.txt` file in the repository.
-
-> [!NOTE]
-> You can run `python -m pip install -r requirements.txt` from the repository root to install the required packages.
-
-## Downloading the dataset
-
-Clone this repository using the following command:
 ```
 git clone https://github.com/EMS-TU-Ilmenau/isac-uav-dataset.git
+cd isac-uav-dataset
 ```
 
 {{< figure src="demo_clone.gif" alt="Terminal recording of git clone" caption="Cloning the repository with `git clone`." >}}
 
-The `downloader.py` script provides a command-line interface to download the dataset.
-It takes care of the download, decryption, unpacking, and verification of files.
-Shasum hashes for the files in the `scenarions.shasums` also provide a way to track changes of the provided dataset files for the users (via the history of `scenarions.shasums`).
+> [!TIP]
+> Consider installing the requirements into a virtual environment (e.g., `python -m venv venv && source venv/bin/activate`) to avoid conflicts with your system packages.
 
-To download all available files, simply run the `downloader.py` script without any arguments:
+```
+python -m pip install -r requirements.txt
+```
+
+We tried to keep the requirements minimal, but in case you experience any issues please check the `requirements.txt` file in the repository.
+
+### 2. Run the downloader
+
+`downloader.py` will prompt you for the decryption password you requested via email above. If you mistype it, just re-run the script — it will not re-download the file and will instead reuse the previously downloaded version stored in the `.tmp` folder.
+
+To download all available files, simply run the script without any arguments:
 ```
 python downloader.py
 ```
-which will bring you into default mode.
-In this case, all available scenarios will be downloaded.
+This downloads all available scenarios (the default mode).
 
 > [!WARNING]
 > The full dataset consumes about 200 GB of disk space. Correspondingly, the time required to download all scenarios will depend on your internet connection. When working with a remote machine, we recommend a `screen` or `tmux` session.
@@ -77,18 +70,11 @@ Alternatively, you can also specify scenarios with:
 ```
 python downloader.py --scenario SCENARIO_1 SCENARIO_2 ... SCENARIO_N
 ```
+See the full list of [available scenarios]({{< relref "data-format#available-scenarios" >}}) to pick which ones to download.
 Pass the desired scenarios separated by spaces, e.g.,
 ```
 python downloader.py --scenario 1to2_H15_V11 2to3_H15_V11
 ```
-
-To see all available options run:
-```
-python downloader.py --help
-```
-
-> [!NOTE]
-> If you entered a wrong password `downloader.py`, just re-run the script. In this case, it will not re-download the file and instead access the previously downloaded version stored in the `.tmp` folder.
 
 ---
 

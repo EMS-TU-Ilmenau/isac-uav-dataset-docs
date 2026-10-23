@@ -1,6 +1,6 @@
 ---
 title: Data Postprocessing
-weight: 50
+weight: 30
 description: >-
   How raw channel measurements are calibrated, deconvolved, downsampled, and
   reduced to the final CIRs in the dataset.
@@ -32,7 +32,7 @@ To avoid violation of spectral mask requirements for the used frequency band, we
 Instead, the subcarriers at the edges of the band were used as a guardband (in addition to bandpass filters at the transmitter).
 This results in a usable bandwidth of 80 MHz.
 The first step in the preprocessing is hence to remove the unused subcarriers, which already reduces the data size by 20%.
-In addition, we performed a synchronization error correction based on the erros logged by the [FS740](https://www.thinksrs.com/products/fs740.html) oscillators.
+In addition, we performed a synchronization error correction based on the errors logged by the [FS740](https://www.thinksrs.com/products/fs740.html) oscillators.
 
 ## B2B Calibration and Channel Deconvolution
 
@@ -49,7 +49,8 @@ This works, because we use a multi-sine measurement signal with a nearly constan
 In this step we use $$X_{\text{cal}}$$ instead of $$X(f)$$, which we obtain from a Back-to-Back (B2B) calibration measurement.
 The setup for the B2B calibration measurement is illustrated in the following figure.
 
-...
+> [!NOTE]
+> Figure of the B2B calibration setup is coming soon.
 
 The B2B calibration measurement is performed by connecting the Tx sequentially to each Rx by a coaxial cable.
 Using the same Tx and Rx hardware as in the measurement, we recorded 1 minute of data $$X_{\textbf{b2b}}$$ for each Tx-Rx combination.
@@ -69,8 +70,8 @@ $$ H(f) = \frac{Y(f)}{X_{\text{cal}}(f)} $$
 
 ## Averaging and Downsampling
 
-At this point, the measurement data $$H(f,t)$$ is stored in the uncompressed and takes a sizeable amount of disk space.
-As the data still has a significant low OFDM symbol rate of $$16e-6$$, we decided to downsample the data in the slow-time domain.
+At this point, the measurement data $$H(f,t)$$ is still stored uncompressed and takes a sizeable amount of disk space.
+As the data still has a high slow-time sampling rate, corresponding to the OFDM symbol length of $$16 \mu s$$, we decided to downsample the data in the slow-time domain.
 This downsampling reduces the Doppler-Bandwidth of the data, but does not affect the delay resolution.
 
 The original Doppler-Bandwidth $$B_\alpha$$ corresponds to the Subcarrier Spacing $$\Delta_{sc}$$ of the OFDM-like measurement signal.
@@ -91,7 +92,7 @@ $$ \alpha_{max} = 2f_c\frac{v_{max}}{c_0} $$
 
 For the UAV, we know the magnitude of the velocity vector at all times does not exceed $$v_{max} = 11 \text{m/s}$$ (40 km/h).
 However, due to the urban propagation environment, we also need to consider other possible sensing targets, such as the pedestrians, bicyclists, trains, and more.
-With some backoff factor, we decided on an maximum velocity limit of $$v_{max} = 50 \text{m/s}$$ (180 km/h).
+With some backoff factor, we decided on a maximum velocity limit of $$v_{max} = 50 \text{m/s}$$ (180 km/h).
 The maximum required Doppler-Bandwidth in this case is given by:
 
 $$ \alpha_{max} = 1250 \text{Hz} $$
@@ -103,7 +104,7 @@ $$ \begin{aligned}
 B_\alpha &= 3124 \text{Hz}
 \end{aligned} $$
 
-Simply dropping 19/20 samples in $$H(f,t)$$ would result in an SNR loss the subsequent correlations, we decided to perform the downsampling by averaging over 20 consecutive symbols, resulting in a slow-time sampling interval of $$\Delta_t = 320 \mu s$$.
+Simply dropping 19 out of every 20 samples in $$H(f,t)$$ would result in an SNR loss for the subsequent correlations. Instead, we perform the downsampling by averaging over 20 consecutive symbols, resulting in a slow-time sampling interval of $$\Delta_t = 320 \mu s$$.
 
 ## Final Signal Parameters
 
@@ -112,7 +113,7 @@ For brevity, the following table only shows the changes with respect to the orig
 
 | Parameter                   | Value                      | Comment |
 | --------------------------- | -------------------------- | ------- |
-| Bandwith                    | 80 MHz                     |         |
+| Bandwidth                   | 80 MHz                     |         |
 | Subcarrier Spacing          | 62.5 kHz                   |         |
 | Slow-Time Sampling Interval | 320 $$\mu s$$              |         |
 | Doppler-Bandwidth           | -1.5625 kHz -  +1.5625 kHz |         |

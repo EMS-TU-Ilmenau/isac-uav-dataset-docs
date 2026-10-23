@@ -1,6 +1,6 @@
 ---
 title: Code Examples
-weight: 30
+weight: 50
 description: >-
   Python code snippets for loading, plotting, and building PyTorch datasets
   from the ISAC UAV Dataset.
@@ -14,7 +14,7 @@ Welcome to the Examples Section! Here, we provide practical Python code snippets
 > All examples shown here are available in the repository under [`snippets/`](https://github.com/EMS-TU-Ilmenau/isac-uav-dataset/tree/main/snippets).
 
 ## How to use the dataset
-We provide two examples how to work with the dataset in the `snippets` folder.
+We provide four example scripts for working with the dataset in the `snippets` folder.
 - `snippets/plot_receiver.py` demonstrates how to use the `Dataset`-class to plot a Delay-Doppler Map with the groundtruth of the UAV position for a single receiver.
 - `snippets/plot_scenario.py` demonstrates how to use the `Dataset`-class to plot a Delay-Doppler Map with the groundtruth of the UAV position all three receivers.
 - `snippets/load_example.py` demonstrates how to load the dataset from the `*.h5` files into Python. It provides a `Dataset`-class that can also be used in other scripts.
@@ -27,7 +27,7 @@ Such an example can be found in `snippets/plot_receiver.py` and `snippets/plot_s
 
 Here is an example for the `plot_receiver.py` script (creates 1 interactive plot):
 
-```python
+```bash
 python plot_receiver.py --channel-file 1to2_H15_V11_VGH0_channel.h5 --target-file 1to2_H15_V11_VGH0_target.h5
 ```
 
@@ -37,7 +37,7 @@ A red circle marks the UAV (computed from the RTK groundtruth).
 
 Here is an example for the `plot_scenario.py` script (creates 3 interactive plots):
 
-```python
+```bash
 python plot_scenario.py --scenario 1to2_H15_V11
 ```
 

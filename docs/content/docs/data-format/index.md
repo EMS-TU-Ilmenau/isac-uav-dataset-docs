@@ -1,6 +1,6 @@
 ---
 title: Data Format
-weight: 20
+weight: 40
 description: >-
   The H5 file structure, scenario naming convention, and the full list of
   available UAV flight scenarios.
@@ -12,9 +12,9 @@ The channel file includes the channel frequency response and the estimated delay
 The target file includes the localization information (position, velocity, and acceleration) from an on-board RTK receiver.
 The timestamps of the data are available in both files as metadata.
 
-In order to distinguish between different scenarios and also simplify accessing the UAV routes the measurement files are cropped into smaller files that hold to the following naming convention:
+To distinguish between scenarios and make it easy to select a specific UAV route, the measurement files are cropped into smaller files that follow this naming convention:
 
-`<Start Point [int]> to <End Point [int]> _H <Height [m]> _V<Target velocity [m/s]>.h5`
+`<Start Point>to<End Point>_H<Height [m]>_V<Target velocity [m/s]>_<Rx>_<channel|target>.h5`
 
 The values for `Start Point` and `End Point` are illustrated on the interactive trajectory map below.
 Click the markers to see a label and description.
@@ -40,8 +40,9 @@ For programmatic examples how to read the files, please refer to [Examples]({{< 
 > [!NOTE]
 > In general, each scenario was flown at a height of 15 m and 30 m **and** at a maximum velocity of 5 m/s and 11 m/s.
 
-Here is a full list of all available scenarios.
-The names in the list can also be used to query the scenarios in the `downloader.py`.
+Below is the full list of available scenarios, grouped by flight height and target velocity.
+Not every start/end point combination exists at every height and velocity — only the entries listed actually have measurement files.
+Each scenario name can be passed directly to `downloader.py --scenario` (see [Getting Started]({{< relref "getting-started" >}})).
 
 <input type="search" id="scenario-filter" placeholder="Filter scenarios, e.g. '3to4' or 'V11'…" style="width:100%; max-width:400px; margin-bottom:1rem; padding:0.4rem 0.6rem;" aria-label="Filter scenario tables">
 <script>
