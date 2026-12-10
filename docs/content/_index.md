@@ -19,6 +19,7 @@ images:
     <a href="docs/getting-started" class="home-btn home-btn--primary">Get Started →</a>
     <a href="https://github.com/EMS-TU-Ilmenau/isac-uav-dataset" class="home-btn home-btn--outline">GitHub Repo</a>
   </div>
+  <a href="https://doi.org/10.71758/refodat.19" class="home-hero__dataset-link">Dataset on REFODAT · DOI: 10.71758/refodat.19</a>
 </div>
 
 <div class="home-intro">

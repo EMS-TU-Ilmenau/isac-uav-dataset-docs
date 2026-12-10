@@ -7,6 +7,8 @@ description: >-
 
 ## Citation
 
+Dataset record: [REFODAT · DOI: 10.71758/refodat.19](https://doi.org/10.71758/refodat.19).
+
 > [!NOTE]
 > Please make sure to give proper references when you use the dataset in your own work.
 

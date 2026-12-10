@@ -105,6 +105,7 @@ At 30 m, the UAV is further above that clutter layer, giving a cleaner line of s
 
 Below is the full list of available scenarios, grouped by flight height and target velocity.
 Not every start/end point combination exists at every height and velocity — only the entries listed actually have measurement files.
+You can also select these scenarios interactively by running `python downloader.py` in a terminal.
 Each scenario name can be passed directly to `downloader.py --scenario`, e.g.:
 
 ```

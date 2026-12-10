@@ -18,4 +18,7 @@ Otherwise, feel free to [contact us via email](mailto:steffen.schieler@tu-ilmena
 
 ## Credits
 
+- We thank **Henning Schwanbeck**, from the Technische Universität Ilmenau Rechenzentrum, for his continuous support with provisioning the measurement files on the original download server.
+- We thank **Kevin Lindt**, the [TKFDM](https://forschungsdaten-thueringen.de/about-us.html) data steward, for his help with provisioning the dataset on REFODAT.
+
 Favicon provided by [twemoji](https://github.com/twitter/twemoji)

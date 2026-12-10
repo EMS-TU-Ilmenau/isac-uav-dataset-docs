@@ -102,6 +102,19 @@ table thead th {
   margin-top: 0.5rem;
 }
 
+.home-hero__dataset-link {
+  max-width: 100%;
+  font-size: 0.875rem;
+  color: var(--brand-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.dark .home-hero__dataset-link {
+  color: #b6c4d2;
+}
+
 .home-btn {
   display: inline-block;
   padding: 0.7rem 1.5rem;
